@@ -147,14 +147,10 @@
 </div>
 
 <footer id="footer">
-<div id="lsupdate">Last updated: 18.09.2026 by <a href="#" title="click to see\n" onclick="openText('Sir SiLvA'); return false;">Sir SiLvA</a></div>
-
-↗<a href="#" title="click to see\nsource infos"  onclick="openText('What is a Make & Take Event?'); return false;">What is a make & take event?</a> | 
+<div id="lsupdate">Last updated: 27.12.2026 by <a href="#" title="click to see\n" onclick="openText('Sir SiLvA'); return false;">Sir SiLvA</a></div>
+↗<a href="#" title="click to see\nWhat is a Make & Take Event?" onclick="openText('What is a make & take event?'); return false;">What is a make & take event?</a> | 
 ↗<a href="#" title="click to see\nLegal Disclaimer & Trademark Notice" onclick="openText('Legal Disclaimer & Trademark Notice'); return false;">Legal Disclaimer & Trademark Notice</a> | 
-↗<a href="#" title="click to see\nsource infos" onclick="openText('Sources'); return false;">Sources</a> | 
-↗<a href="stores.html" title="click here to see\nStore DACH\nmight be down" target="_blank" rel="noopener noreferrer" >Stores DACH</a> | 
-↗<a href="events.html" title="click here to see\nStore Events Overview\nmight be down" target="_blank" rel="noopener noreferrer" >Events</a> | 
-↗<a href="xml2table.html" title="click to see\nmy xml source" target="_blank" rel="noopener noreferrer" >XML</a>
+↗<a href="#" title="click to see\nSource infos" onclick="openText('Sources'); return false;">Sources</a>
 <br><br><br>
 </footer>
 
@@ -219,11 +215,12 @@ if (legendEl) { legendEl.innerHTML = '<span style="color:#00A650;">✔</span> = 
 document.querySelectorAll('#footer a').forEach(a => {
     const onclickVal = a.getAttribute('onclick') || '';
     let textKey = '';
-    if (onclickVal.includes('Legal & Trademark')) textKey = 'Legal & Trademark Information';
+    if (onclickVal.includes("'What is a make & take event?'")) textKey = 'What is a make & take event?';
+    if (onclickVal.includes("'Legal Disclaimer & Trademark Notice'")) textKey = 'Legal Disclaimer & Trademark Notice';
     if (onclickVal.includes("'Sources'")) textKey = 'Sources';
     if (textKey) {
         if (a.childNodes[0]) a.childNodes[0].textContent = T(textKey);
-        a.title = T(textKey); 
+        a.title = T("click to see")+'\n'+T(textKey); 
     }
 });
 
@@ -536,14 +533,13 @@ window.addEventListener('scroll', checkScrollButtons);
 window.addEventListener('resize', checkScrollButtons);
 checkScrollButtons();
 
-
 function openText(title) {
 let displaytext = `<h2>${T(title)}</h2>`
 
-if (title === "What is a Make & Take Event?") {
+if (title === "What is a make & take event?") {
 displaytext += `
 &nbsp;${T("A Make & Take Event is a limited-time in-store promotional")}<br>
-&nbsp;${T("activity where participants build a small exclusive bricks model")}<br>
+&nbsp;${T("activity where participants build a small exclusive brick model")}<br>
 &nbsp;${T("and keep it free of charge. These events are typically")}<br>
 &nbsp;${T("offered on a first-come, first-served basis while supplies")}<br>
 &nbsp;${T("last and participation is usually limited to one model per")}<br>
@@ -551,19 +547,18 @@ displaytext += `
 &nbsp;${T("In Austria, Germany and Switzerland, these events are commonly")}<br>
 &nbsp;${T("held on Wednesdays and Thursdays from 15:00 to 17:00 CET.")}<br>
 &nbsp;${T("Exact dates and times may vary depending on the event and the")}<br>
-&nbsp;${T("individual store.")}<br>
+&nbsp;${T("individual store.")}<br><br>
 &nbsp;${T("After a visit please take the time to do the")}
 ↗<a href="https://survey.medallia.com/?lego-retail" target="_blank" rel="noopener noreferrer">${T("survey")}</a>!<br>
-
-<br><br>
+<br>
 &nbsp;↗<a href="https://files.bricks.plus/G2bzXT" target="_blank" rel="noopener noreferrer">Make & Take Journey</a><br>
 ` }
 
 else if (title === "Legal Disclaimer & Trademark Notice") {
 displaytext += `
 ${T("This website is an independent fan project and is not")}<br>
-${T("sponsored, authorized, or endorsed by any trademark owner.")}
-<hr>
+${T("sponsored, authorized, or endorsed by any trademark owner!")}
+<hr><br>
 ${T("LEGO®, DREAMZzz®, FRIENDS®, HIDDEN SIDE®, MINIFIGURES®, NINJAGO®,")}<br>
 ${T("SMART Play and Speed Champions are trademarks of the LEGO Group.")}<br>
 ${T("LEGO Building Instructions are copyrighted © The LEGO Group.")}<br>
@@ -580,7 +575,7 @@ ${T("McLaren and related trademarks are property of McLaren companies.")}<br>
 ${T("ONE PIECE and related characters are © Eiichiro Oda / Shueisha, Toei Animation.")}<br>
 ${T("STAR WARS® is a trademark of Lucasfilm Ltd. LLC.")}<br>
 ${T("Character names and related properties are © & ™ Lucasfilm Ltd. LLC.")}<br>
-<hr>
+<hr><br>
 ${T("All trademarks, logos, product names and character names remain")}<br>
 ${T("the property of their respective owners and are used solely for")}<br>
 ${T("identification and informational purposes.")}`;
@@ -601,7 +596,7 @@ displaytext += `
 <li>stonewars.de — ${T("newsstand instructions")}</li>
 <li>thebrickpost.com — ${T("mosaic & supply llama instructions")}</li>
 <li>worldbricks.com — ${T("3d easter egg (2025) instructions")}</li>
-<li>zusammengebaut.com — ${T("...")}</li>
+<li>zusammengebaut.com — ${T("two event pictures & one proof of event")}</li>
 </ul>
 ${T("asset integration method: external hotlinking")}<br><br>
 ${T("If you find a broken link or have data to")}<br>
@@ -618,6 +613,8 @@ ${T("are poorly documented, if at all.")}<br>
 ${T("This site was inspired by")}<br>
 https://monthlyminimodelbuild.weebly.com<br>`;
 }
+
+    else { displaytext += `UNKNOWN ERROR!` };
 
     const overlay = document.createElement('div');
     overlay.innerHTML = `<div id="imgOverlay"><div style="font-family: Arial, sans-serif; font-size: 16px; text-align:left; background:#fff8cc; color:#000; padding:20px; border-radius: 15px; max-width: 800px; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
